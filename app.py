@@ -212,58 +212,39 @@ else:
     probabilities = model.predict_proba(input_data_scaled)[0]
     risk_percentage = probabilities[1] * 100
     
-    # Main Dashboard Columns
-    col1, col2 = st.columns([3, 2])
+    st.markdown('<div class="section-title">Risk Assessment Report</div>', unsafe_allow_html=True)
     
-    with col1:
-        st.markdown('<div class="section-title">Risk Assessment Report</div>', unsafe_allow_html=True)
+    # Style result card based on prediction
+    if prediction == 1:
+        st.markdown(f"""
+        <div class="result-card-risk">
+            <h3>⚠️ HIGH RISK DETECTED</h3>
+            <p>The model predicts that this patient is at risk of coronary heart disease.</p>
+            <div class="metric-value" style="color: #ff4757;">{risk_percentage:.1f}%</div>
+            <p>Probability of heart disease presence.</p>
+        </div>
+        """, unsafe_allow_html=True)
+    else:
+        st.markdown(f"""
+        <div class="result-card-healthy">
+            <h3>✅ LOW RISK DETECTED</h3>
+            <p>The model predicts that this patient has a low risk of coronary heart disease.</p>
+            <div class="metric-value" style="color: #2ed573;">{risk_percentage:.1f}%</div>
+            <p>Probability of heart disease presence.</p>
+        </div>
+        """, unsafe_allow_html=True)
         
-        # Style result card based on prediction
-        if prediction == 1:
-            st.markdown(f"""
-            <div class="result-card-risk">
-                <h3>⚠️ HIGH RISK DETECTED</h3>
-                <p>The model predicts that this patient is at risk of coronary heart disease.</p>
-                <div class="metric-value" style="color: #ff4757;">{risk_percentage:.1f}%</div>
-                <p>Probability of heart disease presence.</p>
-            </div>
-            """, unsafe_allow_html=True)
-        else:
-            st.markdown(f"""
-            <div class="result-card-healthy">
-                <h3>✅ LOW RISK DETECTED</h3>
-                <p>The model predicts that this patient has a low risk of coronary heart disease.</p>
-                <div class="metric-value" style="color: #2ed573;">{risk_percentage:.1f}%</div>
-                <p>Probability of heart disease presence.</p>
-            </div>
-            """, unsafe_allow_html=True)
-            
-        st.markdown('<div class="section-title">Patient Profile Summary</div>', unsafe_allow_html=True)
-        summary_cols = st.columns(3)
-        with summary_cols[0]:
-            st.metric("Patient Age & Sex", f"{int(age)} y/o {sex_label}")
-            st.metric("Resting BP", f"{int(trestbps)} mmHg")
-        with summary_cols[1]:
-            st.metric("Cholesterol", f"{int(chol)} mg/dl")
-            st.metric("Max Heart Rate", f"{int(thalach)} bpm")
-        with summary_cols[2]:
-            st.metric("Chest Pain Type", cp_label)
-            st.metric("Major Vessels (Fluoroscopy)", f"{int(ca)}")
-            
-    with col2:
-        st.markdown('<div class="section-title">Model Diagnostics</div>', unsafe_allow_html=True)
-        st.info(f"**Model in use:** {model_payload['model_name']} (Scikit-Learn)")
-        st.success("**Model Accuracy:** 86.89% on unseen test set")
-        
-        # Display Feature Importance plots if available
-        st.markdown("### Feature Importance Matrix")
-        st.write("This diagram displays the coefficients of our Logistic Regression model. Positive values indicate features that increase the risk, while negative values indicate protective features (which lower the risk).")
-        
-        # Path to feature importance plot
-        base_dir = os.path.dirname(os.path.abspath(__file__))
-        imp_plot = os.path.join(base_dir, "notebooks/plots/feature_importance.png")
-        if os.path.exists(imp_plot):
-            st.image(imp_plot, width="stretch")
+    st.markdown('<div class="section-title">Patient Profile Summary</div>', unsafe_allow_html=True)
+    summary_cols = st.columns(3)
+    with summary_cols[0]:
+        st.metric("Patient Age & Sex", f"{int(age)} y/o {sex_label}")
+        st.metric("Resting BP", f"{int(trestbps)} mmHg")
+    with summary_cols[1]:
+        st.metric("Cholesterol", f"{int(chol)} mg/dl")
+        st.metric("Max Heart Rate", f"{int(thalach)} bpm")
+    with summary_cols[2]:
+        st.metric("Chest Pain Type", cp_label)
+        st.metric("Major Vessels (Fluoroscopy)", f"{int(ca)}")
             
     # # Medical Disclaimer
     # st.markdown("---")
