@@ -81,6 +81,9 @@ st.markdown("""
 
 # Helper function to load model and scaler
 @st.cache_resource
+def load_joblib_file(path):
+    return joblib.load(path)
+
 def load_artifacts():
     base_dir = os.path.dirname(os.path.abspath(__file__))
     model_path = os.path.join(base_dir, "models/best_model.joblib")
@@ -89,8 +92,8 @@ def load_artifacts():
     if not os.path.exists(model_path) or not os.path.exists(scaler_path):
         return None, None
         
-    model_payload = joblib.load(model_path)
-    scaler = joblib.load(scaler_path)
+    model_payload = load_joblib_file(model_path)
+    scaler = load_joblib_file(scaler_path)
     return model_payload, scaler
 
 model_payload, scaler = load_artifacts()
