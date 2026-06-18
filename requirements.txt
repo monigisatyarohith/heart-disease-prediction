@@ -1,0 +1,23 @@
+# ============================================================
+# Heart Disease Prediction — Python Dependencies
+# ============================================================
+# 
+# WHY THESE PACKAGES?
+# -------------------
+# pandas       → Data loading & manipulation (DataFrames)
+# numpy        → Numerical operations (arrays, math)
+# scikit-learn → Machine learning algorithms + preprocessing
+# matplotlib   → Static charts & plots (used by seaborn)
+# seaborn      → Beautiful statistical visualizations
+# streamlit    → Web app framework for ML deployment
+# joblib       → Serialize trained models to disk
+#                (included with scikit-learn, listed for clarity)
+# ============================================================
+
+pandas>=2.0.0
+numpy>=1.24.0
+scikit-learn>=1.3.0
+matplotlib>=3.7.0
+seaborn>=0.12.0
+streamlit>=1.28.0
+joblib>=1.3.0
